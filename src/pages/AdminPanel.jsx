@@ -58,8 +58,8 @@ export default function AdminPanel() {
   const [schedule, setSchedule] = useState({
     title: "",
     day: "sabado",
-    startTime: "07:30",
-    endTime: "13:00",
+    startTime: "08:00",
+    endTime: "12:00",
     ageGroup: "all",
     teacherEmail: "",
     notes: "",

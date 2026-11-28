@@ -205,7 +205,7 @@ Las inscripciones y donaciones **desde la web pública** siguen coordinándose p
 1. Entra a `/`.
 2. Puede donar (`/dona/individual`, `/dona/paquetes`) → formulario → WhatsApp.
 3. Puede inscribir a un estudiante (`/inscripciones`, 5 pasos) → WhatsApp. Tipo de institución: Fiscal, Particular, Homeschooling. **No pide becas**; las define Coordinación.
-4. Horario público: **sábado 7:30 am – 1:00 pm**.
+4. Horario público: **sábado 8:00 am – 12:00 pm** (único horario de clases).
 5. Pie → **Coordinación** → `/admin`.
 
 ### 5.2 Coordinación
