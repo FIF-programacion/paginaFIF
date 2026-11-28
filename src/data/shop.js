@@ -6,8 +6,7 @@ export const SHOP_PRODUCTS = [
   {
     id: "infifnito",
     name: "Camiseta INFIFNITO",
-    // Precio provisional: confirmar el precio real antes de abrir la tienda.
-    price: 15,
+    price: 20,
     image: "/images/camiseta-infifnito.png",
     description: "Camiseta blanca con la serie del coseno al frente y a INFIFNITO en la espalda.",
   },
