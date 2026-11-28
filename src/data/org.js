@@ -18,13 +18,15 @@ export const ORG = {
     linkedin: "https://www.linkedin.com/company/fundaci%C3%B3n-integral-de-familias",
     instagram: "https://www.instagram.com/fundacionfif/",
     youtube: "https://www.youtube.com/@FundacionIntegralFIF",
+    // Lista de subidas del canal (ID del canal UCiJ5e8LP_mTf265yZgmp0mA con "UU" en vez de "UC").
+    youtubeUploads: "UUiJ5e8LP_mTf265yZgmp0mA",
     podcast: "https://open.spotify.com/show/2v44qnqooskw9bfnlnxdl4",
     podcastPlatforms: [
-      { name: "Spotify", url: "https://open.spotify.com/show/2v44qnqooskw9bfnlnxdl4" },
-      { name: "Apple Podcasts", url: "https://podcasts.apple.com/podcast/id1508270930" },
-      { name: "YouTube", url: "https://www.youtube.com/@FundacionIntegralFIF" },
-      { name: "Amazon Music", url: "https://music.amazon.com/search/Conversa%20con%20los%20profes" },
-      { name: "Pocket Casts", url: "https://pca.st/itunes/1508270930" },
+      { id: "spotify", name: "Spotify", url: "https://open.spotify.com/show/2v44qnqooskw9bfnlnxdl4" },
+      { id: "apple", name: "Apple Podcasts", url: "https://podcasts.apple.com/podcast/id1508270930" },
+      { id: "youtube", name: "YouTube", url: "https://www.youtube.com/@FundacionIntegralFIF" },
+      { id: "amazon", name: "Amazon Music", url: "https://music.amazon.com/search/Conversa%20con%20los%20profes" },
+      { id: "pocketcasts", name: "Pocket Casts", url: "https://pca.st/itunes/1508270930" },
     ],
   },
 };

@@ -64,7 +64,8 @@ export function PrivacyPage() {
         datos fuera de Ecuador según sus propias condiciones. El sitio se aloja en Cloudflare, que
         puede registrar datos técnicos de conexión (como la dirección IP) por seguridad. No hay
         analítica de terceros ni redes publicitarias, y las tipografías se sirven desde este mismo
-        sitio.
+        sitio. El reproductor de YouTube de la sección Multimedia se carga desde YouTube (Google)
+        en modo de privacidad mejorada.
       </p>
       <h2>7. Conservación</h2>
       <p>
@@ -147,7 +148,11 @@ export function CookiesPage() {
   return (
     <LegalLayout title="Política de cookies y almacenamiento">
       <h2>¿Usamos cookies de seguimiento?</h2>
-      <p>No. No hay Google Analytics, píxeles publicitarios ni redes sociales embebidas.</p>
+      <p>
+        No. No hay Google Analytics ni píxeles publicitarios. La sección Multimedia muestra un
+        reproductor de YouTube en modo de privacidad mejorada (youtube-nocookie.com): YouTube no
+        guarda información de tu visita hasta que reproduces un video.
+      </p>
       <h2>¿Hace falta un muro de consentimiento de marketing?</h2>
       <p>
         No, mientras solo exista almacenamiento estrictamente necesario. Si más adelante se añade

@@ -176,6 +176,57 @@ function IconSocial({ name }) {
   );
 }
 
+function PlatformIcon({ id }) {
+  const line = { fill: "none", stroke: "#fff", strokeLinecap: "round", strokeLinejoin: "round" };
+  const icons = {
+    spotify: (
+      <>
+        <circle cx="12" cy="12" r="11" fill="#1DB954" />
+        <path d="M6.5 9.3c3.8-1.1 7.9-.8 11 1.1" {...line} strokeWidth="1.9" />
+        <path d="M7 12.6c3.2-.9 6.5-.6 9.2 1" {...line} strokeWidth="1.6" />
+        <path d="M7.6 15.7c2.6-.7 5.2-.5 7.4.8" {...line} strokeWidth="1.4" />
+      </>
+    ),
+    apple: (
+      <>
+        <rect x="1" y="1" width="22" height="22" rx="6" fill="#9933CC" />
+        <path d="M7.6 15.4a6 6 0 1 1 8.8 0" {...line} strokeWidth="1.5" />
+        <path d="M9.7 13.3a3 3 0 1 1 4.6 0" {...line} strokeWidth="1.5" />
+        <circle cx="12" cy="11" r="1.5" fill="#fff" />
+        <path d="M12 14v5" {...line} strokeWidth="2.2" />
+      </>
+    ),
+    youtube: (
+      <>
+        <rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#FF0000" />
+        <path d="M10 8.8v6.4l5.4-3.2Z" fill="#fff" />
+      </>
+    ),
+    amazon: (
+      <>
+        <rect x="1" y="1" width="22" height="22" rx="6" fill="#00A8E1" />
+        <path d="M10 11.2V6.4l5-1.1v4.8" {...line} strokeWidth="1.4" />
+        <circle cx="8.9" cy="11.3" r="1.3" fill="#fff" />
+        <circle cx="13.9" cy="10.2" r="1.3" fill="#fff" />
+        <path d="M5.8 15c3.9 2.6 8.5 2.6 12.4 0" {...line} strokeWidth="1.6" />
+        <path d="M16.4 14.4l1.9.5-.4 1.9" {...line} strokeWidth="1.4" />
+      </>
+    ),
+    pocketcasts: (
+      <>
+        <circle cx="12" cy="12" r="11" fill="#F43E37" />
+        <path d="M12 5.6a6.4 6.4 0 1 0 6.4 6.4" {...line} strokeWidth="2" />
+        <path d="M12 9a3 3 0 1 0 3 3" {...line} strokeWidth="2" />
+      </>
+    ),
+  };
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="lp-platform-icon">
+      {icons[id]}
+    </svg>
+  );
+}
+
 function FadeIn({ children, className = "" }) {
   return (
     <motion.div
@@ -550,30 +601,37 @@ export default function Landing() {
         <section className="lp-plain lp-multimedia" id="multimedia">
           <FadeIn>
             <p className="lp-kicker">Multimedia</p>
-            <h2>Podcast y YouTube</h2>
-            <div className="lp-media">
-              <div className="lp-media-block">
-                <span>Podcast</span>
-                <strong>Conversa con los profes</strong>
-                <p>Escúchalo en todas las plataformas donde está publicado.</p>
-                <div className="lp-podcast-links">
-                  {ORG.social.podcastPlatforms.map((platform) => (
-                    <a key={platform.name} href={platform.url} target="_blank" rel="noreferrer">
-                      {platform.name}
-                    </a>
-                  ))}
+            <h2>Conversa con los Profes</h2>
+            <div className="lp-podcast-card">
+              <div className="lp-podcast-player">
+                <div className="lp-podcast-frame">
+                  <iframe
+                    src={`https://www.youtube-nocookie.com/embed/videoseries?list=${ORG.social.youtubeUploads}`}
+                    title="Videos del canal de YouTube de la Fundación Integral de Familias"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                  />
                 </div>
+                <a className="lp-podcast-channel" href={ORG.social.youtube} target="_blank" rel="noreferrer">
+                  <PlatformIcon id="youtube" />
+                  Ver el canal en YouTube
+                </a>
               </div>
-              <a className="lp-media-youtube" href={ORG.social.youtube} target="_blank" rel="noreferrer">
-                <span className="lp-yt-badge" aria-hidden="true">
-                  <IconSocial name="youtube" />
-                </span>
-                <strong>Conversa con los Profes</strong>
-              </a>
-              <a href={ORG.social.youtube} target="_blank" rel="noreferrer">
-                <span>YouTube</span>
-                <strong>Canal FIF</strong>
-              </a>
+              <div className="lp-podcast-platforms">
+                <span>Escúchalo en</span>
+                <ul>
+                  {ORG.social.podcastPlatforms.map((platform) => (
+                    <li key={platform.id}>
+                      <a href={platform.url} target="_blank" rel="noreferrer">
+                        <PlatformIcon id={platform.id} />
+                        {platform.name}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </FadeIn>
         </section>
