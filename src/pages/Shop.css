@@ -16,7 +16,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 18px 28px;
+  padding: 14px max(24px, calc((100% - 1120px) / 2));
   background: var(--shop-sky);
 }
 
@@ -33,10 +33,11 @@
   padding: 8px 16px;
 }
 
+/* El contenido se limita a 1120px y se centra; el fondo de la cabecera sigue a todo el ancho. */
 .shop-hero {
   background: var(--shop-sky);
   color: #fff;
-  padding: 12px clamp(24px, 6vw, 80px) 48px;
+  padding: 8px max(24px, calc((100% - 1120px) / 2)) 32px;
 }
 
 .shop-kicker {
@@ -51,8 +52,8 @@
 .shop-hero h1 {
   font-family: "Fredoka", sans-serif;
   color: var(--shop-gold-strong);
-  font-size: clamp(34px, 5vw, 56px);
-  margin: 0 0 12px;
+  font-size: clamp(28px, 4vw, 42px);
+  margin: 0 0 8px;
 }
 
 .shop-hero p:last-child {
@@ -62,15 +63,17 @@
 
 .shop-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 360px;
-  gap: 28px;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 24px;
   align-items: start;
-  padding: 36px clamp(24px, 6vw, 80px) 64px;
+  max-width: 1168px;
+  margin: 0 auto;
+  padding: 28px 24px 56px;
 }
 
 .shop-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 18px;
 }
 
@@ -112,25 +115,26 @@
 }
 
 .shop-card-body {
-  padding: 18px 20px 20px;
+  padding: 14px 16px 16px;
   display: flex;
   flex-direction: column;
   flex: 1;
 }
 
 .shop-card-body h3 {
-  margin: 0 0 6px;
+  margin: 0 0 4px;
+  font-size: 18px;
   color: var(--shop-blue);
 }
 
 .shop-card-body p {
   margin: 0 0 10px;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .shop-price {
   font-family: "Fredoka", sans-serif;
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 700;
   color: var(--shop-navy);
   margin-top: auto !important;
@@ -181,8 +185,8 @@
   top: 20px;
   background: var(--shop-navy);
   color: #fff;
-  border-radius: 24px;
-  padding: 24px;
+  border-radius: 20px;
+  padding: 20px;
 }
 
 .shop-cart h2 {
@@ -318,7 +322,7 @@
 }
 
 .shop-layout--checkout {
-  grid-template-columns: minmax(0, 1fr) 380px;
+  grid-template-columns: minmax(0, 1fr) 340px;
 }
 
 .shop-checkout-form {

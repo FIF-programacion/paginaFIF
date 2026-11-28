@@ -10,6 +10,13 @@ export const SHOP_PRODUCTS = [
     image: "/images/camiseta-infifnito.png",
     description: "Camiseta blanca con la serie del coseno al frente y a INFIFNITO en la espalda.",
   },
+  {
+    id: "2026",
+    name: "Camiseta 2026",
+    price: 20,
+    image: "/images/camiseta-2026.jpg",
+    description: "¿En qué cifra termina 7²⁰²⁶? La pregunta va al frente y la solución, en la espalda.",
+  },
 ];
 
 export const DELIVERY_OPTIONS = [
