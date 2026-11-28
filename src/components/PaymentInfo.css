@@ -1,0 +1,75 @@
+.pay-info {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  background: #fff;
+  color: #10233a;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(16, 35, 58, 0.12);
+}
+
+.pay-info-image {
+  display: block;
+}
+
+.pay-info-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+.pay-info-body h2 {
+  font-family: "Fredoka", sans-serif;
+  color: #1e5bb8;
+  font-size: clamp(24px, 3vw, 32px);
+  margin: 0 0 10px;
+}
+
+.pay-info-body p {
+  margin: 0 0 12px;
+  max-width: 52ch;
+}
+
+.pay-info-body ol {
+  margin: 0 0 18px;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+}
+
+.pay-info-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #25d366;
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 13px 22px;
+}
+
+.pay-info-whatsapp:hover {
+  background: #1ebe5b;
+}
+
+.pay-info-body .pay-info-contact {
+  margin: 14px 0 0;
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+@media (max-width: 760px) {
+  .pay-info {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+
+  .pay-info-image {
+    max-width: 360px;
+    margin: 0 auto;
+  }
+}

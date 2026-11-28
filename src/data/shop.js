@@ -31,3 +31,25 @@ export function findProduct(id) {
 export function formatMoney(value) {
   return `$${Number(value).toFixed(2)}`;
 }
+
+/** Mensaje de WhatsApp con el pedido. El pago se hace por transferencia (ver PaymentInfo). */
+export function formatShopOrderMessage({ items, total, buyer }) {
+  const delivery = DELIVERY_OPTIONS.find((option) => option.id === buyer.delivery);
+  return [
+    "FIF — Pedido de camisetas",
+    "Fundación Integral de Familias",
+    "",
+    ...items.map((item) => `• ${item.qty} × ${item.name} (talla ${item.size}) — ${formatMoney(item.price * item.qty)}`),
+    `Total: ${formatMoney(total)}`,
+    "",
+    `Nombre: ${buyer.fullName}`,
+    `Celular: ${buyer.phone}`,
+    `Correo: ${buyer.email}`,
+    buyer.documentId ? `Cédula/RUC: ${buyer.documentId}` : null,
+    `Entrega: ${delivery ? delivery.label : buyer.delivery}`,
+    buyer.delivery === "envio" && buyer.address ? `Dirección: ${buyer.address}` : null,
+    buyer.notes ? `Notas: ${buyer.notes}` : null,
+    "",
+    "Pagaré por transferencia y enviaré el comprobante por este chat.",
+  ].filter((line) => line !== null).join("\n");
+}

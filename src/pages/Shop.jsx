@@ -59,7 +59,7 @@ export default function Shop() {
         <h1>Camisetas FIF</h1>
         <p>
           Cada camiseta apoya los talleres, becas y programas de la fundación. Elige tus modelos y
-          tallas, revisa tu carrito y paga de forma segura con Payphone.
+          tallas, revisa tu carrito y envía tu pedido por WhatsApp. El pago se hace por transferencia.
         </p>
       </section>
 
@@ -79,7 +79,7 @@ export default function Shop() {
           ) : (
             <span className="shop-submit is-disabled" aria-disabled="true">Ir al checkout</span>
           )}
-          <p className="shop-note">Pago con tarjeta mediante Payphone. El sitio no guarda los datos de tu tarjeta.</p>
+          <p className="shop-note">Pago por transferencia o depósito. El pedido se coordina por WhatsApp.</p>
         </aside>
       </main>
 

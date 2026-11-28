@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { PaymentInfo } from "../components/PaymentInfo";
 import { SiteFooter } from "../components/SiteFooter";
 import { CartLines, CartTotal, ShopHeader } from "../components/ShopParts";
 import { useCart } from "../context/CartContext";
-import { DELIVERY_OPTIONS } from "../data/shop";
-import { buildPayphoneOrder, createPayphoneCheckout } from "../services/payphone";
+import { assistanceWhatsAppUrl } from "../data/org";
+import { DELIVERY_OPTIONS, formatShopOrderMessage } from "../data/shop";
 import "./Shop.css";
 
 const EMPTY_BUYER = { fullName: "", email: "", phone: "", documentId: "", delivery: "retiro", address: "", notes: "" };
@@ -13,7 +14,8 @@ function validate(buyer) {
   if (!buyer.fullName.trim()) return "Escribe tus nombres y apellidos.";
   if (!/^\S+@\S+\.\S+$/.test(buyer.email.trim())) return "Escribe un correo válido.";
   if (buyer.phone.replace(/\D/g, "").length < 9) return "Escribe un número celular válido.";
-  if (buyer.documentId.replace(/\D/g, "").length < 10) return "Escribe tu cédula o RUC (10 o 13 dígitos).";
+  const doc = buyer.documentId.replace(/\D/g, "");
+  if (doc && doc.length !== 10 && doc.length !== 13) return "La cédula tiene 10 dígitos y el RUC 13.";
   if (buyer.delivery === "envio" && !buyer.address.trim()) return "Escribe la dirección de entrega.";
   return "";
 }
@@ -23,11 +25,11 @@ export default function ShopCheckout() {
   const [buyer, setBuyer] = useState(EMPTY_BUYER);
   const [accepted, setAccepted] = useState(false);
   const [status, setStatus] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [sent, setSent] = useState(false);
 
   const set = (name, value) => setBuyer((current) => ({ ...current, [name]: value }));
 
-  const pay = async (event) => {
+  const sendOrder = (event) => {
     event.preventDefault();
     const problem = validate(buyer);
     if (problem) {
@@ -38,16 +40,10 @@ export default function ShopCheckout() {
       setStatus("Acepta los términos y la política de reembolsos para continuar.");
       return;
     }
-    setBusy(true);
+    const clean = Object.fromEntries(Object.entries(buyer).map(([key, value]) => [key, value.trim()]));
+    window.open(assistanceWhatsAppUrl(formatShopOrderMessage({ items, total, buyer: clean })), "_blank", "noopener,noreferrer");
     setStatus("");
-    const order = buildPayphoneOrder({ items, total, buyer: { ...buyer, fullName: buyer.fullName.trim(), email: buyer.email.trim() } });
-    const result = await createPayphoneCheckout(order);
-    setBusy(false);
-    if (result.ok && result.redirectUrl) {
-      window.location.assign(result.redirectUrl);
-      return;
-    }
-    setStatus(result.error || "No pudimos iniciar el pago. Intenta de nuevo en unos minutos.");
+    setSent(true);
   };
 
   if (!count) {
@@ -74,7 +70,7 @@ export default function ShopCheckout() {
       </section>
 
       <main className="shop-layout shop-layout--checkout">
-        <form className="shop-checkout-form" onSubmit={pay} noValidate>
+        <form className="shop-checkout-form" onSubmit={sendOrder} noValidate>
           <fieldset>
             <legend>Datos del comprador</legend>
             <label htmlFor="co-name">Nombres y apellidos</label>
@@ -89,7 +85,7 @@ export default function ShopCheckout() {
                 <input id="co-phone" type="tel" autoComplete="tel" placeholder="09XXXXXXXX" value={buyer.phone} onChange={(event) => set("phone", event.target.value)} />
               </div>
             </div>
-            <label htmlFor="co-doc">Cédula o RUC (para la factura)</label>
+            <label htmlFor="co-doc">Cédula o RUC (opcional)</label>
             <input id="co-doc" inputMode="numeric" value={buyer.documentId} onChange={(event) => set("documentId", event.target.value)} />
           </fieldset>
 
@@ -127,12 +123,19 @@ export default function ShopCheckout() {
 
           {status && <p role="status" className="shop-status">{status}</p>}
 
-          <button type="submit" className="shop-submit shop-pay" disabled={busy}>
-            {busy ? "Conectando con Payphone…" : "Pagar con Payphone"}
+          {sent && (
+            <p role="status" className="shop-sent">
+              Se abrió WhatsApp con tu pedido. Envía el mensaje, transfiere el total a la cuenta de abajo
+              y comparte el comprobante en ese mismo chat. Si no se abrió, vuelve a presionar el botón.
+            </p>
+          )}
+
+          <button type="submit" className="shop-submit shop-pay">
+            {sent ? "Volver a abrir WhatsApp" : "Enviar pedido por WhatsApp"}
           </button>
           <p className="shop-note shop-note--dark">
-            Serás redirigido a Payphone para pagar con tarjeta de forma segura. El sitio de la
-            fundación no ve ni guarda los datos de tu tarjeta.
+            No hay cobro en la web. El pedido se confirma por WhatsApp y el pago se hace por
+            transferencia o depósito bancario.
           </p>
         </form>
 
@@ -143,6 +146,17 @@ export default function ShopCheckout() {
           <Link to="/dona/camisetas#carrito" className="shop-edit-cart">Editar carrito</Link>
         </aside>
       </main>
+
+      <div className="shop-payment">
+        <PaymentInfo
+          title="Datos para el pago"
+          steps={[
+            "Envía tu pedido por WhatsApp con el botón de arriba.",
+            "Transfiere o deposita el total a la cuenta de la imagen.",
+            "Comparte el comprobante en el mismo chat y coordinamos la entrega.",
+          ]}
+        />
+      </div>
 
       <SiteFooter />
     </div>

@@ -1,8 +1,10 @@
-// Pasarela de pago Payphone — PENDIENTE DE IMPLEMENTAR.
+// Pasarela de pago Payphone — PENDIENTE DE IMPLEMENTAR. Hoy no se usa en el checkout:
+// mientras la fundación no tenga cuenta bancaria propia, los pagos son por transferencia
+// y se coordinan por WhatsApp (ver components/PaymentInfo.jsx y ShopCheckout.jsx).
 //
 // Flujo previsto (Botón de Pagos de Payphone):
 // 1. El checkout llama a createPayphoneCheckout(order).
-// 2. Un endpoint propio en el servidor (p. ej. Cloudflare Pages Function `/api/payphone/prepare`)
+// 2. Un endpoint propio en el servidor (Vercel Function `/api/payphone/prepare`)
 //    llama a Payphone `POST /api/button/Prepare` con el token del comercio. El token es secreto:
 //    NUNCA debe ir en el frontend ni en variables VITE_*.
 //    Montos en centavos: amount = amountWithoutTax + amountWithTax + tax (+ service + tip).

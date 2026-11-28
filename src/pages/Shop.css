@@ -413,6 +413,22 @@
   opacity: 0.7;
 }
 
+.shop-sent {
+  margin: 0 0 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #e7f8ee;
+  color: #11603a;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.shop-payment {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px 56px;
+}
+
 /* Carrito vacío / resultado del pago */
 .shop-checkout-empty {
   max-width: 560px;

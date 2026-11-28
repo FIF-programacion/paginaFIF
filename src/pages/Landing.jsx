@@ -7,6 +7,7 @@ import { VelocityText } from "../components/VelocityText";
 import { ScrollSplitEvents } from "../components/ScrollSplitEvents";
 import { Testimonials } from "../components/Testimonials";
 import { RequestFormModal } from "../components/RequestFormModal";
+import { PaymentInfo } from "../components/PaymentInfo";
 import { ORG, assistanceWhatsAppUrl } from "../data/org";
 import { useSlowPageScroll } from "../hooks/useSlowPageScroll";
 import "./Landing.css";
@@ -517,6 +518,9 @@ export default function Landing() {
                 <p>Lleva una camiseta FIF y apoya los talleres y becas de la fundación.</p>
                 <Link to="/dona/camisetas" className="lp-hero-cta">Camisetas</Link>
               </article>
+            </div>
+            <div className="lp-donate-payment">
+              <PaymentInfo message="Hola, FIF. Quiero hacer una donación y coordinar el pago por transferencia." />
             </div>
           </FadeIn>
         </section>

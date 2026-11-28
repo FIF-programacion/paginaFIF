@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { PaymentInfo } from "../components/PaymentInfo";
 import { RequestFormModal } from "../components/RequestFormModal";
-import { ORG } from "../data/org";
 import "./Landing.css";
 
 const AMOUNTS = [10, 20, 50];
@@ -64,11 +64,15 @@ export default function DonateIndividual() {
             Continuar con ${value || "—"}
           </button>
           <p className="donate-note">
-            No hay cobro en la web. Al elegir un monto se abre un formulario y el aporte se coordina por WhatsApp con {ORG.email}.
+            No hay cobro en la web. Transfiere a la cuenta de abajo y envía el comprobante por WhatsApp,
+            o elige un monto para enviarnos tus datos y coordinar el aporte.
           </p>
         </section>
         <img src="/images/dona-aula.png" alt="Niñas estudiando en un taller de FIF" className="donate-photo" />
       </main>
+      <div className="donate-payment">
+        <PaymentInfo message="Hola, FIF. Quiero hacer una donación y coordinar el pago por transferencia." />
+      </div>
       {open && (
         <RequestFormModal
           packageName={label}

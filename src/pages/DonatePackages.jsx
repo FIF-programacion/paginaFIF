@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { PaymentInfo } from "../components/PaymentInfo";
 import { RequestFormModal } from "../components/RequestFormModal";
 import { ORG } from "../data/org";
 import "./Landing.css";
@@ -24,7 +25,8 @@ export default function DonatePackages() {
           <h1>Paquetes de donación</h1>
           <p>
             Pensado para organizaciones, empresas y aliados que quieren acompañar a FIF con un
-            aporte definido. Elige un paquete: se abre un formulario. El donativo no se cobra en la web.
+            aporte definido. Elige un paquete: se abre un formulario. El donativo no se cobra en la web:
+            se paga por transferencia y se coordina por WhatsApp.
           </p>
           <div className="donate-packages">
             {PACKAGES.map((item) => (
@@ -45,6 +47,9 @@ export default function DonatePackages() {
         </section>
         <img src="/images/dona-aula.png" alt="Taller de la fundación" className="donate-photo" />
       </main>
+      <div className="donate-payment">
+        <PaymentInfo message="Hola, FIF. Quiero donar un paquete y coordinar el pago por transferencia." />
+      </div>
       {selected && (
         <RequestFormModal
           packageName={`Paquete ${selected.name}`}
