@@ -7,7 +7,6 @@ import { VelocityText } from "../components/VelocityText";
 import { ScrollSplitEvents } from "../components/ScrollSplitEvents";
 import { Testimonials } from "../components/Testimonials";
 import { RequestFormModal } from "../components/RequestFormModal";
-import { PaymentInfo } from "../components/PaymentInfo";
 import { ORG, assistanceWhatsAppUrl } from "../data/org";
 import { useSlowPageScroll } from "../hooks/useSlowPageScroll";
 import "./Landing.css";
@@ -94,6 +93,8 @@ const EVENTS = [
     place: "Sábados 8:30 am – 12:30 pm",
     bgColor: "#5b9cf5",
     textColor: "#ffffff",
+    buttonBg: "#F08300",
+    buttonText: "#ffffff",
     moreHref: "#contacto",
     registerHref: "#contacto",
     ctaLabel: "Ver horarios",
@@ -103,6 +104,8 @@ const EVENTS = [
     date: "Encuentros, invitados y podcasts",
     bgColor: "#9ee0c8",
     textColor: "#16362d",
+    buttonBg: "#1e5bb8",
+    buttonText: "#ffffff",
     moreHref: "#multimedia",
     registerHref: "#multimedia",
     ctaLabel: "Escuchar",
@@ -113,6 +116,8 @@ const EVENTS = [
     place: "Preparación y acompañamiento FIF",
     bgColor: "#F08300",
     textColor: "#ffffff",
+    buttonBg: "#10233a",
+    buttonText: "#ffffff",
     moreHref: "#contacto",
     registerHref: "/inscripciones",
     ctaLabel: "Inscribirme",
@@ -252,8 +257,9 @@ export default function Landing() {
   const scrollToId = useSlowPageScroll();
   const wa = assistanceWhatsAppUrl("Hola FIF, quiero conocer más sobre la fundación.");
 
-  const shrink = clamp((heroProgress - 0.08) / 0.5);
-  const fade = clamp((heroProgress - 0.94) / 0.06);
+  // El video se encoge durante todo el tramo fijado y luego sube junto con "Nosotros",
+  // que entra desde abajo mientras se encoge (ver .lp-about-wrap en Landing.css).
+  const shrink = clamp(heroProgress);
   const scale = 1 - shrink * 0.36;
   const copyOpacity = 1 - Math.min(1, heroProgress / 0.18);
 
@@ -310,7 +316,7 @@ export default function Landing() {
       <a className="skip-link" href="#contenido">Saltar al contenido</a>
 
       <header className="lp-header">
-        <Link to="/" className="lp-brand" aria-label="Fundación Integral de Familias, inicio">
+        <Link to="/" className="lp-brand" aria-label="Fundación Integral de Familias, inicio" onClick={goTo("inicio")}>
           <img src="/images/LOGO_COLOR.png" alt="" />
         </Link>
         <div className="lp-header-actions">
@@ -388,7 +394,6 @@ export default function Landing() {
               className="lp-hero-frame"
               style={{
                 transform: `translate(-50%, -50%) scale(${scale})`,
-                opacity: 1 - fade,
               }}
             >
               <video className="lp-hero-video" autoPlay muted loop playsInline poster="/videos/videoInicio-poster.jpg">
@@ -410,8 +415,8 @@ export default function Landing() {
           </div>
         </section>
 
-        <div id="nosotros">
-          <section className="lp-about">  
+        <div id="nosotros" className="lp-about-wrap">
+          <section className="lp-about">
           {ABOUT_BANDS.map((item) => (
             <div className={`lp-about-band is-${item.side}`} key={item.title}>
               <article className="lp-about-block">
@@ -569,9 +574,6 @@ export default function Landing() {
                 <p>Lleva una camiseta FIF y apoya los talleres y becas de la fundación.</p>
                 <Link to="/dona/camisetas" className="lp-hero-cta">Camisetas</Link>
               </article>
-            </div>
-            <div className="lp-donate-payment">
-              <PaymentInfo message="Hola, FIF. Quiero hacer una donación y coordinar el pago por transferencia." />
             </div>
           </FadeIn>
         </section>

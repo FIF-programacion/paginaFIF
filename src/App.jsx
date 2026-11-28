@@ -8,6 +8,7 @@ import Shop from "./pages/Shop";
 import ShopCheckout from "./pages/ShopCheckout";
 import ShopResult from "./pages/ShopResult";
 import { CartProvider } from "./context/CartContext";
+import { ScrollToTop } from "./components/ScrollToTop";
 import { PrivacyPage, TermsPage, CookiesPage, RefundsPage, NoticesPage, ContactPage } from "./pages/legal/LegalPages";
 
 // Coordinación queda disponible en el sitio publicado. El portal de estudiantes
@@ -17,6 +18,7 @@ const PlatformRoutes = lazy(() => import("./PlatformRoutes"));
 export default function App() {
   return (
     <CartProvider>
+      <ScrollToTop />
       <Suspense fallback={null}>
         <Routes>
           <Route path="/" element={<Landing />} />

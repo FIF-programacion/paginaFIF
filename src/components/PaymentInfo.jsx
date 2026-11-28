@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { assistanceWhatsAppUrl, ORG } from "../data/org";
 import "./PaymentInfo.css";
 
@@ -7,15 +8,18 @@ const PAYMENT_IMAGE = "/images/datos-de-pago.jpeg";
  * Datos para pagar por transferencia o depósito y botón para coordinar por WhatsApp.
  * Por ahora es la única forma de pago del sitio (donaciones, paquetes y camisetas).
  * Sin `message` no se muestra el botón (p. ej. en el checkout, que tiene su propio botón).
+ * `compact` es la versión para modales: una columna, imagen más pequeña.
  */
-export function PaymentInfo({ title = "Cómo pagar", message, buttonLabel = "Coordinar por WhatsApp", steps }) {
+export function PaymentInfo({ title = "Cómo pagar", message, buttonLabel = "Coordinar por WhatsApp", steps, compact = false }) {
+  const titleId = useId();
+  const Heading = compact ? "h4" : "h2";
   const list = steps || [
     "Transfiere o deposita a la cuenta de la imagen.",
     "Envía el comprobante por WhatsApp para confirmar tu aporte.",
   ];
 
   return (
-    <section className="pay-info" aria-labelledby="pay-info-title">
+    <section className={compact ? "pay-info pay-info--compact" : "pay-info"} aria-labelledby={titleId}>
       <a href={PAYMENT_IMAGE} target="_blank" rel="noreferrer" className="pay-info-image" title="Abrir imagen en tamaño completo">
         <img
           src={PAYMENT_IMAGE}
@@ -26,7 +30,7 @@ export function PaymentInfo({ title = "Cómo pagar", message, buttonLabel = "Coo
         />
       </a>
       <div className="pay-info-body">
-        <h2 id="pay-info-title">{title}</h2>
+        <Heading id={titleId}>{title}</Heading>
         <p>Por ahora los pagos se hacen por transferencia o depósito bancario y se coordinan por WhatsApp con el equipo de FIF.</p>
         <ol>
           {list.map((step) => <li key={step}>{step}</li>)}
@@ -42,7 +46,7 @@ export function PaymentInfo({ title = "Cómo pagar", message, buttonLabel = "Coo
             {buttonLabel}
           </a>
         )}
-        <p className="pay-info-contact">WhatsApp {ORG.phone} · {ORG.email}</p>
+        {!compact && <p className="pay-info-contact">WhatsApp {ORG.phone} · {ORG.email}</p>}
       </div>
     </section>
   );

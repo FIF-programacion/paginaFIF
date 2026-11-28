@@ -62,6 +62,34 @@
   opacity: 0.7;
 }
 
+.pay-info--compact {
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 22px;
+  padding: 18px;
+  background: #eef5fc;
+  border: 1px solid #d5e6f7;
+  box-shadow: none;
+}
+
+.pay-info--compact .pay-info-image {
+  max-width: 260px;
+  margin: 0 auto;
+}
+
+.pay-info-body h4 {
+  font-family: "Fredoka", sans-serif;
+  color: #1e5bb8;
+  font-size: 20px;
+  margin: 0 0 8px;
+}
+
+.pay-info--compact .pay-info-body p,
+.pay-info--compact .pay-info-body ol {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
 @media (max-width: 760px) {
   .pay-info {
     grid-template-columns: 1fr;

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { assistanceWhatsAppUrl, formatDonationMessage, ORG } from "../data/org";
+import { PaymentInfo } from "./PaymentInfo";
 
 const EMPTY = { fullName: "", phone: "", email: "", amount: "", notes: "" };
 
@@ -85,6 +86,15 @@ export function RequestFormModal({
             <button className="btn btn-blue" type="button" onClick={onClose}>Cerrar</button>
           </div>
         </form>
+        <PaymentInfo
+          compact
+          title="Datos para la transferencia"
+          steps={[
+            "Envía este formulario por WhatsApp.",
+            "Transfiere o deposita el monto a la cuenta de la imagen.",
+            "Comparte el comprobante en el mismo chat.",
+          ]}
+        />
       </div>
     </div>
   );

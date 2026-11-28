@@ -1,8 +1,51 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useMotionTemplate, useScroll, useTransform } from "framer-motion";
+
+// Por debajo de este ancho no hay animación de volteo: foto arriba y tarjetas debajo.
+const STATIC_QUERY = "(max-width: 1100px)";
+
+function useMediaQuery(query) {
+  const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
+  useEffect(() => {
+    const media = window.matchMedia(query);
+    const onChange = () => setMatches(media.matches);
+    onChange();
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, [query]);
+  return matches;
+}
+
+function EventCopy({ card }) {
+  const external = String(card.registerHref || "").startsWith("http");
+  return (
+    <div className="lp-flip-copy">
+      <h3>{card.title}</h3>
+      <p className="lp-event-meta">
+        {card.date}
+        {card.place ? <> <span>|</span> {card.place}</> : null}
+      </p>
+      <a className="lp-event-more" href={card.moreHref || "#contacto"}>
+        Más info
+      </a>
+      <a
+        className="lp-event-register"
+        href={card.registerHref || "#contacto"}
+        style={{
+          ...(card.buttonBg ? { "--event-btn-bg": card.buttonBg } : {}),
+          ...(card.buttonText ? { "--event-btn-text": card.buttonText } : {}),
+        }}
+        {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+      >
+        {card.ctaLabel || "Revisar"}
+      </a>
+    </div>
+  );
+}
 
 export function ScrollSplitEvents({ imageSrc, cards }) {
   const ref = useRef(null);
+  const isStatic = useMediaQuery(STATIC_QUERY);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end end"],
@@ -20,6 +63,22 @@ export function ScrollSplitEvents({ imageSrc, cards }) {
   const boxShadow = useMotionTemplate`0 18px 40px rgba(0, 0, 0, ${shadowOpacity})`;
 
   const lead = cards.slice(0, 3);
+
+  if (isStatic) {
+    return (
+      <section className="lp-events lp-events--static" id="eventos" ref={ref}>
+        <h2 className="lp-events-title">Eventos</h2>
+        <img src={imageSrc} alt="Equipo de FIF con niños en un evento" className="lp-events-photo" loading="lazy" decoding="async" />
+        <div className="lp-events-list">
+          {lead.map((card) => (
+            <article key={card.title} className="lp-event-card" style={{ backgroundColor: card.bgColor, color: card.textColor }}>
+              <EventCopy card={card} />
+            </article>
+          ))}
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="lp-events" id="eventos" ref={ref}>
@@ -56,30 +115,7 @@ export function ScrollSplitEvents({ imageSrc, cards }) {
                   boxShadow,
                 }}
               >
-                <div className="lp-flip-copy">
-                  <h3>{card.title}</h3>
-                  <p className="lp-event-meta">
-                    {card.date}
-                    {card.place ? <> <span>|</span> {card.place}</> : null}
-                    {card.place && (
-                      <>
-                        {" "}<span>|</span> {card.place}
-                      </>
-                    )}
-                  </p>
-                  <a className="lp-event-more" href={card.moreHref || "#contacto"}>
-                    Más info
-                  </a>
-                  <a
-                    className="lp-event-register"
-                    href={card.registerHref || "#contacto"}
-                    {...(String(card.registerHref || "").startsWith("http")
-                      ? { target: "_blank", rel: "noreferrer" }
-                      : {})}
-                  >
-                    {card.ctaLabel || "Revisar"}
-                  </a>
-                </div>
+                <EventCopy card={card} />
               </motion.div>
             </motion.article>
           ))}
